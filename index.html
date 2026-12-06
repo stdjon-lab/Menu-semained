@@ -663,7 +663,8 @@
         card.appendChild(plBox);
 
         area.appendChild(card);
-      }      document.getElementById("avgCost").textContent = fmt(totalMeals / 7);
+      }      
+      document.getElementById("avgCost").textContent = fmt(totalMeals / 7);
       document.getElementById("totCost").textContent = fmt(totalMeals);
       document.getElementById("avgKcal").textContent = Math.round(totalKcalPerServing / 7) + " kcal";
 
