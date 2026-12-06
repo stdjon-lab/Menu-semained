@@ -1,0 +1,29 @@
+{
+  "weeks": {
+    "2026-12-03": {
+      "stores": {
+        "Metro": {
+          "poulet": { "price": 5.99, "unit": "kg", "promo": true },
+          "pates": { "price": 1.49, "unit": "item", "promo": true }
+        },
+        "IGA": {
+          "boeuf": { "price": 10.99, "unit": "kg", "promo": true }
+        },
+        "Maxi": {
+          "riz": { "price": 2.99, "unit": "item", "promo": true }
+        },
+        "Super C": {
+          "tomates": { "price": 1.99, "unit": "item", "promo": true }
+        }
+      }
+    },
+    "2026-12-10": {
+      "stores": {
+        "Metro": {},
+        "IGA": {},
+        "Maxi": {},
+        "Super C": {}
+      }
+    }
+  }
+}
