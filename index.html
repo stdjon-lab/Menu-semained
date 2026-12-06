@@ -772,30 +772,29 @@ var priceTxt = (dr > 0 ? "-" + Math.round(dr * 100) + "% -> " : "") + fmt(pr);
       daySp = [2, 2, 2, 2, 2, 2, 3];
       dayRt = [0, 0, 0, 0, 0, 0, 0];
       dayG = [0, 0, 0, 0, 0, 0, 0];
-      render();function getThursdayWeekKey(now) {
+    render();
+function getThursdayWeekKey(now) {
   var d = now ? new Date(now.getTime()) : new Date();
-  var day = d.getDay(); // 0 = dim, 1 = lun, ..., 4 = jeu, 5 = ven, 6 = sam
+  var day = d.getDay(); // 0 = dim, 1 = lun, ... 4 = jeu
   var diffDays = (day - 4 + 7) % 7;
 
-  // Si on est jeudi avant 00:01, on garde le jeudi de la semaine precedente
-  if (day === 4 && d.getHours() === 0 && d.getMinutes() < 1) {
+  // Si on est jeudi avant 00:01, on garde la semaine précédente
+  if (day === 4 && d.getHours() === 0 && d.getMinutes() === 0) {
     diffDays = 7;
   }
-
   d.setDate(d.getDate() - diffDays);
   var yyyy = d.getFullYear();
   var mm = String(d.getMonth() + 1).padStart(2, "0");
   var dd = String(d.getDate()).padStart(2, "0");
   return yyyy + "-" + mm + "-" + dd;
-}var currentSpecials = {};
-
+}
+var currentSpecials = {};
 function applySpecialsData(data) {
   if (!data || typeof data !== "object") return;
   var activeWeek = getThursdayWeekKey();
-  var weekBlock = (data.weeks && data.weeks[activeWeek]) ? data.weeks[activeWeek] : data;
-  currentSpecials = (weekBlock && weekBlock.stores) ? weekBlock.stores : {};
+  var weekBlock = (data.weeks && data.weeks[activeWeek]) ? data.weeks[activeWeek] : null;
+  currentSpecials = (weekBlock && weekBlock.stores && typeof weekBlock.stores === "object") ? weekBlock.stores : {};
 }
-
 function loadWeeklySpecials(onLoaded) {
   fetch("./specials.json", { cache: "no-store" })
     .then(function (res) {
