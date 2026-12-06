@@ -808,25 +808,25 @@ function loadWeeklySpecials(onLoaded) {
     })
     .catch(function () {
       if (typeof onLoaded === "function") onLoaded();
-    });
+            });
 }
-    };
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(function () {});
-    }
-      loadWeeklySpecials(function () {
-        if (typeof render === "function") render();
-      });
-      try {
-        render();
-      } catch (err) {
-        var errBox = document.createElement("pre");
-        errBox.style.cssText = "background:#3b1219;color:#fecaca;border:1px solid #f87171;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.8rem;";
-        errBox.textContent = "Erreur JS : " + err.message;
-        document.querySelector(".app").appendChild(errBox);
-      }
-    }
-  </script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(function () {});
+}
+
+loadWeeklySpecials(function () {
+  if (typeof render === "function") render();
+});
+
+try {
+  render();
+} catch (err) {
+  var errBox = document.createElement("pre");
+  errBox.style.cssText = "background:#3b1219;color:#fecaca;border:1px solid #f87171;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.8rem;";
+  errBox.textContent = "Erreur JS : " + err.message;
+  document.querySelector(".app").appendChild(errBox);
+}
+</script>
 </body>
 </html>
