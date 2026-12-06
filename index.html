@@ -409,7 +409,7 @@
         sBs[b].className = "s-btn" + (sBs[b].getAttribute("data-s") === store ? " active" : "");
       }
 
-      var storeSpecials = getStoreSpecials(store);var promos = [];
+    var storeSpecials = (typeof getStoreSpecials === "function") ? getStoreSpecials(store) : ((currentSpecials && currentSpecials[store]) || {});
     for (var i = 0; i < ITEMS.length; i++) {
   var key = ITEMS[i][0];
   var sp = storeSpecials[key] || storeSpecials[String(key).toLowerCase()];
