@@ -810,14 +810,18 @@ function loadWeeklySpecials(onLoaded) {
       if (typeof onLoaded === "function") onLoaded();
     });
 }
-    };
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(function () {});
-    }
-      loadWeeklySpecials(function () {
-        if (typeof render === "function") render();
-      });
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(function () {});
+}
+
+if (typeof render === "function") {
+  render();
+}
+
+loadWeeklySpecials(function () {
+  if (typeof render === "function") render();
+});
 </script>
 </body>
 </html>
