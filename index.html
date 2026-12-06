@@ -818,21 +818,6 @@ function loadWeeklySpecials(onLoaded) {
       loadWeeklySpecials(function () {
         if (typeof render === "function") render();
       });
-try {
-  render();
-} catch (err) {
-  ...
-}
-```[span_5](start_span)[span_5](end_span)
-      try {
-        render();
-      } catch (err) {
-        var errBox = document.createElement("pre");
-        errBox.style.cssText = "background:#3b1219;color:#fecaca;border:1px solid #f87171;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.8rem;";
-        errBox.textContent = "Erreur JS : " + err.message;
-        document.querySelector(".app").appendChild(errBox);
-      }
-    }
-  </script>
+</script>
 </body>
 </html>
