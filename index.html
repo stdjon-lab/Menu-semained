@@ -376,10 +376,7 @@
         ? ("sear " + pName + ", 5-7 min at ~190°C / 375°F (med-high)")
         : ("saisir (" + pName + "), 5-7 min a ~190 °C / 375 °F (feu moyen-vif)");
     }
-    function getStoreSpecials(st) {
-      if (!currentSpecials || typeof currentSpecials !== "object") return {};
-      return currentSpecials[st] || currentSpecials[String(st).toLowerCase()] || {};
-    }
+
     function render() {
       var pf = portions / 2;
       var en = lang === "en";
@@ -666,8 +663,7 @@
         card.appendChild(plBox);
 
         area.appendChild(card);
-      }      
-      document.getElementById("avgCost").textContent = fmt(totalMeals / 7);
+      }      document.getElementById("avgCost").textContent = fmt(totalMeals / 7);
       document.getElementById("totCost").textContent = fmt(totalMeals);
       document.getElementById("avgKcal").textContent = Math.round(totalKcalPerServing / 7) + " kcal";
 
@@ -776,29 +772,30 @@ var priceTxt = (dr > 0 ? "-" + Math.round(dr * 100) + "% -> " : "") + fmt(pr);
       daySp = [2, 2, 2, 2, 2, 2, 3];
       dayRt = [0, 0, 0, 0, 0, 0, 0];
       dayG = [0, 0, 0, 0, 0, 0, 0];
-    render();
-function getThursdayWeekKey(now) {
+      render();function getThursdayWeekKey(now) {
   var d = now ? new Date(now.getTime()) : new Date();
-  var day = d.getDay(); // 0 = dim, 1 = lun, ... 4 = jeu
+  var day = d.getDay(); // 0 = dim, 1 = lun, ..., 4 = jeu, 5 = ven, 6 = sam
   var diffDays = (day - 4 + 7) % 7;
 
-  // Si on est jeudi avant 00:01, on garde la semaine précédente
-  if (day === 4 && d.getHours() === 0 && d.getMinutes() === 0) {
+  // Si on est jeudi avant 00:01, on garde le jeudi de la semaine precedente
+  if (day === 4 && d.getHours() === 0 && d.getMinutes() < 1) {
     diffDays = 7;
   }
+
   d.setDate(d.getDate() - diffDays);
   var yyyy = d.getFullYear();
   var mm = String(d.getMonth() + 1).padStart(2, "0");
   var dd = String(d.getDate()).padStart(2, "0");
   return yyyy + "-" + mm + "-" + dd;
-}
-var currentSpecials = {};
+}var currentSpecials = {};
+
 function applySpecialsData(data) {
   if (!data || typeof data !== "object") return;
   var activeWeek = getThursdayWeekKey();
-  var weekBlock = (data.weeks && data.weeks[activeWeek]) ? data.weeks[activeWeek] : null;
-  currentSpecials = (weekBlock && weekBlock.stores && typeof weekBlock.stores === "object") ? weekBlock.stores : {};
+  var weekBlock = (data.weeks && data.weeks[activeWeek]) ? data.weeks[activeWeek] : data;
+  currentSpecials = (weekBlock && weekBlock.stores) ? weekBlock.stores : {};
 }
+
 function loadWeeklySpecials(onLoaded) {
   fetch("./specials.json", { cache: "no-store" })
     .then(function (res) {
@@ -811,25 +808,31 @@ function loadWeeklySpecials(onLoaded) {
     })
     .catch(function () {
       if (typeof onLoaded === "function") onLoaded();
-            });
+    });
 }
+    };
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(function () {});
-}
-
-loadWeeklySpecials(function () {
-  if (typeof render === "function") render();
-});
-
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+      loadWeeklySpecials(function () {
+        if (typeof render === "function") render();
+      });
 try {
   render();
 } catch (err) {
-  var errBox = document.createElement("pre");
-  errBox.style.cssText = "background:#3b1219;color:#fecaca;border:1px solid #f87171;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.8rem;";
-  errBox.textContent = "Erreur JS : " + err.message;
-  document.querySelector(".app").appendChild(errBox);
+  ...
 }
-</script>
+```[span_5](start_span)[span_5](end_span)
+      try {
+        render();
+      } catch (err) {
+        var errBox = document.createElement("pre");
+        errBox.style.cssText = "background:#3b1219;color:#fecaca;border:1px solid #f87171;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.8rem;";
+        errBox.textContent = "Erreur JS : " + err.message;
+        document.querySelector(".app").appendChild(errBox);
+      }
+    }
+  </script>
 </body>
 </html>
