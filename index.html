@@ -376,7 +376,10 @@
         ? ("sear " + pName + ", 5-7 min at ~190°C / 375°F (med-high)")
         : ("saisir (" + pName + "), 5-7 min a ~190 °C / 375 °F (feu moyen-vif)");
     }
-
+    function getStoreSpecials(st) {
+      if (!currentSpecials || typeof currentSpecials !== "object") return {};
+      return currentSpecials[st] || currentSpecials[String(st).toLowerCase()] || {};
+    }
     function render() {
       var pf = portions / 2;
       var en = lang === "en";
